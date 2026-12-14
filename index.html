@@ -155,6 +155,13 @@ html{scroll-behavior:smooth}
 .jump a:hover,.jump a.on{color:var(--ink);border-bottom-color:var(--brass)}
 #features,#claude,#apps,#webapp,#contact{scroll-margin-top:110px}
 
+.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gallery{align-items:flex-start}
+.gallery figure{flex:0 0 100%;scroll-snap-align:start}
+.gallery img{display:block;width:auto;height:auto;max-width:100%;max-height:440px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px rgba(19,31,26,.08)}
+.gallery figcaption{font-size:13px;color:var(--ink-soft);margin-top:8px}
+
 @media (max-width:680px){
   .hero{padding:34px 20px 32px}
   .hero p{font-size:14.5px}
@@ -164,6 +171,7 @@ html{scroll-behavior:smooth}
   .nav-demo{display:none}
   .jump{gap:18px}
   .tab{padding:8px 13px;font-size:12.5px}
+  .gallery img{max-height:340px}
   .foot{gap:10px 18px}
   .foot .sp{flex-basis:100%;height:0}
   .foot > span:first-child{flex-basis:100%}
@@ -202,11 +210,28 @@ html{scroll-behavior:smooth}
     <p>Every building shows who owes what, what's collected and what bills next.</p>
   </div>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" class="tab on" aria-selected="true" onclick="showShot(this,'shot-cam')">Retail &amp; office</button>
+    <button type="button" role="tab" class="tab on" aria-selected="true" onclick="showShot(this,'shot-com')">Retail &amp; office</button>
     <button type="button" role="tab" class="tab" aria-selected="false" onclick="showShot(this,'shot-res')">Apartments</button>
   </div>
-  <figure class="webshot" id="shot-cam"><img src="img/web-cam-reconciliation.jpg" alt="Year-end CAM reconciliation: each tenant's share, admin fee, what was due and billed, and the true-up" width="1400" height="623" /><figcaption>Year-end CAM true-up: pro-rata shares, gross-up, admin fees and base years, then one click to bill or credit each tenant.</figcaption></figure>
-  <figure class="webshot" id="shot-res" hidden><img src="img/web-property-residential.jpg" alt="Apartment building page: units, tenants, rent, what's collected and who owes" width="1400" height="558" /></figure>
+  <div class="webshot" id="shot-com">
+    <div class="gallery">
+      <figure><img src="img/web-cam-reconciliation.jpg" alt="Year-end CAM reconciliation with each tenant's share, admin fee, due, billed and true-up" width="1400" height="608" loading="lazy" /><figcaption>Year-end CAM true-up: shares, gross-up and admin fees, then one click to bill or credit each tenant.</figcaption></figure>
+      <figure><img src="img/web-who-pays-what.jpg" alt="Who pays what: each tenant's share of CAM, insurance and taxes by lease structure" width="1400" height="478" loading="lazy" /><figcaption>Who pays what: every tenant's share of CAM, taxes and insurance, NNN to gross, with gaps flagged.</figcaption></figure>
+      <figure><img src="img/web-critical-dates.jpg" alt="Critical dates report with option notices and expiring letters of credit" width="1400" height="603" loading="lazy" /><figcaption>Critical dates: expirations, option notices, letters of credit and rent steps.</figcaption></figure>
+    </div>
+  </div>
+  <div class="webshot" id="shot-res" hidden>
+    <div class="gallery">
+      <figure><img src="img/web-property-residential.jpg" alt="Apartment building page with units, rent, what's collected and who owes" width="1400" height="742" loading="lazy" /><figcaption>Every building: units, rent, what's collected and who owes.</figcaption></figure>
+      <figure><img src="img/web-renewal.jpg" alt="Renew a lease: new fixed term or month-to-month, with the new rent" width="900" height="997" loading="lazy" /><figcaption>Renewals in a few clicks: fixed term or month-to-month, new rent, sent for e-signature.</figcaption></figure>
+      <figure><img src="img/resident-pay.jpg" alt="Resident app: pay rent by bank or card" width="560" height="995" loading="lazy" /><figcaption>Residents pay from their phone, by bank or card.</figcaption></figure>
+    </div>
+  </div>
+  <div class="strip-nav">
+    <p class="swipe">Swipe to see more →</p>
+    <button type="button" class="arrow" aria-label="Previous screen" onclick="slideGallery(-1)">←</button>
+    <button type="button" class="arrow" aria-label="Next screen" onclick="slideGallery(1)">→</button>
+  </div>
   <p class="note" style="margin-top:10px">From our demo portfolio.</p>
 </section>
 
@@ -355,6 +380,7 @@ html{scroll-behavior:smooth}
 
 <script>
 function showShot(btn,id){ document.querySelectorAll('.tab').forEach(t => { t.classList.toggle('on', t === btn); t.setAttribute('aria-selected', t === btn); }); document.querySelectorAll('.webshot').forEach(f => f.hidden = f.id !== id); }
+function slideGallery(dir){ const g = [...document.querySelectorAll('.webshot')].find(w => !w.hidden).querySelector('.gallery'); g.scrollBy({ left: dir * g.clientWidth, behavior: 'smooth' }); }
 function slide(dir){ const el = document.getElementById('shots'); el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' }); }
 const dlg = document.getElementById('contactDlg');
 function openContact(){ dlg.showModal(); document.getElementById('f-name').focus(); }
