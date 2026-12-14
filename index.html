@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 
 /* hero — one phone screen */
 .hero{text-align:center;padding:44px 22px 40px}
-.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.07;max-width:15ch;margin:0 auto 14px}
+.hero h1{font-size:clamp(34px,6vw,54px);line-height:1.07;max-width:18ch;margin:0 auto 14px}
 .hero h1 em{font-style:italic;font-weight:400;color:var(--brass)}
 .hero p{font-size:15.5px;color:var(--ink-soft);max-width:44ch;margin:0 auto 22px}
 .hero .eyebrow{display:block;margin-bottom:16px}
@@ -131,12 +131,31 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 .webshots figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,31,26,.10)}
 .webshots figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 
+.nav-in{gap:10px}
+.strip-nav{display:flex;align-items:center;gap:8px;margin-top:4px}
+.strip-nav .swipe{flex:1;margin:0}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--brass);background:transparent;color:var(--ink);font-size:16px;cursor:pointer;display:none}
+.arrow:hover{background:var(--pine);color:var(--ivory)}
+@media (hover:hover) and (pointer:fine){
+  .arrow{display:inline-flex;align-items:center;justify-content:center}
+  .strip-nav .swipe{visibility:hidden}
+  .shots{margin:0;padding:2px 0 10px;scroll-padding:0}
+}
+@media (min-width:760px){
+  .webshots{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .webshots figure:first-child{grid-column:1 / -1}
+}
+
 @media (max-width:680px){
   .hero{padding:34px 20px 32px}
   .hero p{font-size:14.5px}
   .pillar{grid-template-columns:1fr;gap:3px;padding:14px 0}
   .band-in{padding-top:28px;padding-bottom:28px}
   .chats{grid-template-columns:1fr}
+  .nav-demo{display:none}
+  .foot{gap:10px 18px}
+  .foot .sp{flex-basis:100%;height:0}
+  .foot > span:first-child{flex-basis:100%}
 }
 </style>
 </head>
@@ -145,6 +164,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 <div class="wrap nav-in">
   <a class="logo" href="#"><span class="word">Tawil Tech</span></a>
   <span class="sp"></span>
+  <button class="btn btn-sm btn-outline nav-demo" onclick="openAccess()">See the live demo</button>
   <button class="btn btn-sm" onclick="openContact()">Contact us</button>
 </div>
 
@@ -168,10 +188,6 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
     <div><h3>Books you'd show your accountant.</h3><p>A true double-entry ledger. Owner statements and draws, P&amp;L, NOI, security deposit registers, depreciation, 1099s and investor tax packages — audit-ready, always.</p></div>
   </div>
   <div class="pillar">
-    <span class="k">AI, powered by Claude</span>
-    <div><h3>Ask your portfolio anything.</h3><p>Connect Claude to your books. Ask "who's behind at 120 Main?" or "what was NOI last quarter?" in plain English and get the same figures as your reports. Claude drafts tenant messages, work orders and bills, and nothing posts until your team approves it.</p></div>
-  </div>
-  <div class="pillar">
     <span class="k">Automation</span>
     <div><h3>The busywork runs itself.</h3><p>Invoices are read for you, so a bill takes a click to post. Rent bills itself, late fees wait for your approval, and bank transactions match themselves to your books.</p></div>
   </div>
@@ -179,17 +195,13 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
     <span class="k">Built around you</span>
     <div><h3>Custom work, not workarounds.</h3><p>We build reports, dashboards and integrations around how you already run your buildings — occupancy, NOI, cash by building, with an email and a push alert when a number crosses a line you set.</p></div>
   </div>
-  <div class="pillar">
-    <span class="k">Mobile apps &amp; portals</span>
-    <div><h3>Everyone has their own door.</h3><p>A resident app for iPhone and Android: pay rent, send maintenance requests with photos, sign leases. A manager app for iPhone and Android so your team runs the buildings from the field. Owners and investors see statements and distributions; vendors get their work orders.</p></div>
-  </div>
 </section>
 
 <section class="wrap sec">
   <div class="sec-head">
     <span class="eyebrow">Claude, connected</span>
     <h2>Ask it. <em>Tell it.</em> You approve.</h2>
-    <p>Claude reads the same books your reports do, and does the work when you ask. Every action waits for your OK.</p>
+    <p>Connect Claude to your books. Ask in plain English and get the same figures as your reports. Tell it to draft tenant messages, work orders or bills, and nothing happens until your team approves it.</p>
   </div>
   <div class="chats">
     <div class="chat">
@@ -218,9 +230,9 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   <div class="sec-head">
     <span class="eyebrow">The apps</span>
     <h2>Your buildings, <em>in your pocket.</em></h2>
-    <p>Manager and resident apps for iPhone and Android.</p>
+    <p>Manager and resident apps for iPhone and Android. Residents pay rent, send maintenance requests with photos and sign leases. Your team runs the buildings from the field. Owners and investors see statements and distributions, and vendors get their work orders.</p>
   </div>
-  <div class="shots">
+  <div class="shots" id="shots">
     <figure><img src="img/manager-today.jpg" alt="Manager app: today's work" loading="lazy" width="560" height="1216" /><figcaption>Manager app</figcaption></figure>
     <figure><img src="img/manager-collections.jpg" alt="Manager app: collections and AR aging" loading="lazy" width="560" height="1216" /><figcaption>Manager app</figcaption></figure>
     <figure><img src="img/manager-reports.jpg" alt="Manager app: profit and loss" loading="lazy" width="560" height="1216" /><figcaption>Manager app</figcaption></figure>
@@ -229,7 +241,11 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
     <figure><img src="img/resident-pay.jpg" alt="Resident app: pay rent" loading="lazy" width="560" height="995" /><figcaption>Resident app</figcaption></figure>
     <figure><img src="img/owner-overview.jpg" alt="Owner portal: investment overview" loading="lazy" width="560" height="995" /><figcaption>Owner portal</figcaption></figure>
   </div>
-  <p class="swipe">Swipe to see more →</p>
+  <div class="strip-nav">
+    <p class="swipe">Swipe to see more →</p>
+    <button type="button" class="arrow" aria-label="Previous screens" onclick="slide(-1)">←</button>
+    <button type="button" class="arrow" aria-label="More screens" onclick="slide(1)">→</button>
+  </div>
 </section>
 
 <section class="wrap sec">
@@ -239,7 +255,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
   <div class="webshots">
     <figure><img src="img/web-dashboard.jpg" alt="Dashboard: commercial leased by square feet, annual base rent per square foot, and WALT" loading="lazy" width="1200" height="159" /><figcaption>The dashboard: space leased by square feet, rent per square foot, and WALT.</figcaption></figure>
-    <figure><img src="img/web-commercial-lease.jpg" alt="A triple-net commercial lease with rent steps and required insurance" loading="lazy" /><figcaption>A triple-net lease with rent steps and required insurance.</figcaption></figure>
+    <figure><img src="img/web-commercial-lease.jpg" alt="A triple-net commercial lease with rent steps and required insurance" loading="lazy" width="1000" height="416" /><figcaption>A triple-net lease with rent steps and required insurance.</figcaption></figure>
     <figure><img src="img/web-critical-dates.jpg" alt="Critical dates report with expiring letters of credit" loading="lazy" /><figcaption>Critical dates: expirations, option notices, letters of credit and rent steps.</figcaption></figure>
   </div>
   <p class="note" style="margin-top:10px">From our demo portfolio.</p>
@@ -313,6 +329,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 </dialog>
 
 <script>
+function slide(dir){ const el = document.getElementById('shots'); el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' }); }
 const dlg = document.getElementById('contactDlg');
 function openContact(){ dlg.showModal(); document.getElementById('f-name').focus(); }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
