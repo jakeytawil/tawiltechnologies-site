@@ -127,8 +127,10 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 .swipe{font-size:12px;color:var(--muted);margin-top:4px}
 
 /* web app shots */
-.webshots{display:flex;flex-direction:column;gap:14px}
-.webshots figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,31,26,.10)}
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-bottom:12px}
+.tab{font-family:inherit;font-size:13px;font-weight:600;border:none;background:none;color:var(--ink-soft);padding:8px 16px;border-radius:999px;cursor:pointer}
+.tab.on{background:var(--pine);color:var(--ivory)}
+.webshot img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,31,26,.10)}
 .webshots figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
 
 .nav-in{gap:10px}
@@ -140,10 +142,6 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   .arrow{display:inline-flex;align-items:center;justify-content:center}
   .strip-nav .swipe{visibility:hidden}
   .shots{margin:0;padding:2px 0 10px;scroll-padding:0}
-}
-@media (min-width:760px){
-  .webshots{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-  .webshots figure:first-child{grid-column:1 / -1}
 }
 
 /* sticky header + jump links */
@@ -181,7 +179,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <nav class="wrap jump" aria-label="Sections">
-  <a href="#features">Features</a><a href="#claude">Claude</a><a href="#apps">Apps</a><a href="#webapp">Web app</a><a href="#contact">Contact</a>
+  <a href="#webapp">Web app</a><a href="#features">Features</a><a href="#claude">Claude</a><a href="#apps">Apps</a><a href="#contact">Contact</a>
 </nav>
 </div>
 
@@ -195,22 +193,37 @@ html{scroll-behavior:smooth}
   </div>
 </header>
 
+<section class="wrap sec" id="webapp">
+  <div class="sec-head">
+    <span class="eyebrow">The web app</span>
+    <h2>Residential and commercial, <em>one modern app.</em></h2>
+    <p>Every building shows who owes what, what's collected and what bills next.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" class="tab on" aria-selected="true" onclick="showShot(this,'shot-com')">Retail &amp; office</button>
+    <button type="button" role="tab" class="tab" aria-selected="false" onclick="showShot(this,'shot-res')">Apartments</button>
+  </div>
+  <figure class="webshot" id="shot-com"><img src="img/web-property-commercial.jpg" alt="Retail and office plaza page: suites, tenants, rent, what's collected and who owes" width="1400" height="788" /></figure>
+  <figure class="webshot" id="shot-res" hidden><img src="img/web-property-residential.jpg" alt="Apartment building page: units, tenants, rent, what's collected and who owes" width="1400" height="558" /></figure>
+  <p class="note" style="margin-top:10px">From our demo portfolio.</p>
+</section>
+
 <section class="wrap pillars" id="features">
   <div class="pillar">
     <span class="k">Residential &amp; commercial</span>
-    <div><h3>Apartments and retail, one ledger.</h3><p>Residential leases, plus the commercial terms that matter: NNN and CAM recoveries, percentage rent, CPI escalations, holdover, insurance certificates and letters of credit. WALT and $/SF on the dashboard.</p></div>
+    <div><h3>Apartments and retail, one ledger.</h3><p>NNN and CAM recoveries, percentage rent, CPI escalations, holdover, insurance certificates and letters of credit, with WALT and $/SF on the dashboard.</p></div>
   </div>
   <div class="pillar">
     <span class="k">Accounting</span>
-    <div><h3>Books you'd show your accountant.</h3><p>A true double-entry ledger. Owner statements and draws, P&amp;L, NOI, security deposit registers, depreciation, 1099s and investor tax packages — audit-ready, always.</p></div>
+    <div><h3>Books you'd show your accountant.</h3><p>A true double-entry ledger: owner statements, P&amp;L, NOI, depreciation, 1099s and investor tax packages.</p></div>
   </div>
   <div class="pillar">
     <span class="k">Automation</span>
-    <div><h3>The busywork runs itself.</h3><p>Invoices are read for you, so a bill takes a click to post. Rent bills itself, late fees wait for your approval, and bank transactions match themselves to your books.</p></div>
+    <div><h3>The busywork runs itself.</h3><p>Rent bills itself, invoices are read for you, late fees wait for your approval, and bank transactions match themselves.</p></div>
   </div>
   <div class="pillar">
     <span class="k">Built around you</span>
-    <div><h3>Custom work, not workarounds.</h3><p>We build reports, dashboards and integrations around how you already run your buildings — occupancy, NOI, cash by building, with an email and a push alert when a number crosses a line you set.</p></div>
+    <div><h3>Custom work, not workarounds.</h3><p>Reports, dashboards and integrations built around how you already run your buildings.</p></div>
   </div>
 </section>
 
@@ -265,18 +278,6 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 
-<section class="wrap sec" id="webapp">
-  <div class="sec-head">
-    <span class="eyebrow">The web app</span>
-    <h2>Built for <em>commercial</em> too.</h2>
-  </div>
-  <div class="webshots">
-    <figure><img src="img/web-dashboard.jpg" alt="Dashboard: commercial leased by square feet, annual base rent per square foot, and WALT" loading="lazy" width="1200" height="159" /><figcaption>The dashboard: space leased by square feet, rent per square foot, and WALT.</figcaption></figure>
-    <figure><img src="img/web-commercial-lease.jpg" alt="A triple-net commercial lease with rent steps and required insurance" loading="lazy" width="1000" height="416" /><figcaption>A triple-net lease with rent steps and required insurance.</figcaption></figure>
-    <figure><img src="img/web-critical-dates.jpg" alt="Critical dates report with expiring letters of credit" loading="lazy" /><figcaption>Critical dates: expirations, option notices, letters of credit and rent steps.</figcaption></figure>
-  </div>
-  <p class="note" style="margin-top:10px">From our demo portfolio.</p>
-</section>
 
 <div class="band">
   <div class="wrap band-in">
@@ -351,6 +352,7 @@ html{scroll-behavior:smooth}
 </dialog>
 
 <script>
+function showShot(btn,id){ document.querySelectorAll('.tab').forEach(t => { t.classList.toggle('on', t === btn); t.setAttribute('aria-selected', t === btn); }); document.querySelectorAll('.webshot').forEach(f => f.hidden = f.id !== id); }
 function slide(dir){ const el = document.getElementById('shots'); el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' }); }
 const dlg = document.getElementById('contactDlg');
 function openContact(){ dlg.showModal(); document.getElementById('f-name').focus(); }
