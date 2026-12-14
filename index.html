@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Tawil Tech — Property management, done right</title>
-<meta name="description" content="A private property management platform: true double-entry accounting, AI-automated operations, custom business intelligence, and a mobile app for tenants to pay rent." />
+<meta name="description" content="Property management software for residential and commercial owners: true double-entry accounting, AI built in with Claude, custom reporting, and portals for tenants, owners and vendors." />
 <meta property="og:title" content="Tawil Tech — Property management, done right" />
-<meta property="og:description" content="True double-entry accounting, AI-automated operations, and custom business intelligence for serious portfolios." />
+<meta property="og:description" content="Residential and commercial property management with real accounting, AI built in with Claude, and custom work built around how you own." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230e1a16'/><text x='50' y='68' font-size='52' font-family='Georgia' font-weight='700' fill='%23c2a25c' text-anchor='middle'>T</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
 
 /* nav */
-.nav-in{display:flex;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;padding-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .logo .word{font-family:'Fraunces',serif;font-weight:600;font-size:19px}
 .nav-in .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-size:14px;font-weight:600;letter-spacing:.03em;color:var(--ivory);background:var(--pine);border:1px solid var(--pine);border-radius:2px;padding:12px 26px;cursor:pointer;transition:background .18s}
@@ -117,7 +117,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 <header class="hero">
   <span class="eyebrow">Tawil Technologies</span>
   <h1>Property management, <em>done right.</em></h1>
-  <p>A private platform for serious portfolios — real accounting, operations automated by AI, and reporting built around the way you own.</p>
+  <p>One platform for residential and commercial portfolios: real accounting, AI built in with Claude, and custom work built around the way you own.</p>
   <div class="cta-row">
     <button class="btn btn-outline" onclick="openAccess()">Request private access</button>
     <button class="btn" onclick="openContact()">Contact us</button>
@@ -126,34 +126,42 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 
 <section class="wrap pillars">
   <div class="pillar">
+    <span class="k">Residential &amp; commercial</span>
+    <div><h3>Apartments and retail, one ledger.</h3><p>Residential leases, plus the commercial terms that matter: NNN and CAM recoveries, percentage rent, CPI escalations, holdover, insurance certificates and letters of credit. WALT and $/SF on the dashboard.</p></div>
+  </div>
+  <div class="pillar">
     <span class="k">Accounting</span>
-    <div><h3>Books you'd show your accountant.</h3><p>A true double-entry ledger. Owner statements, P&amp;L, trust balances, 1099s — audit-ready, always.</p></div>
+    <div><h3>Books you'd show your accountant.</h3><p>A true double-entry ledger. Owner statements and draws, P&amp;L, NOI, trust balances, depreciation, 1099s and investor tax packages — audit-ready, always.</p></div>
   </div>
   <div class="pillar">
-    <span class="k">Artificial intelligence</span>
-    <div><h3>The busywork runs itself.</h3><p>AI reads invoices and posts them to the ledger. Rent bills itself. Bank transactions reconcile themselves.</p></div>
+    <span class="k">AI, powered by Claude</span>
+    <div><h3>Ask your portfolio anything.</h3><p>Claude is built in. Ask "who's behind at 120 Main?" or "what was NOI last quarter?" in plain English and get the same figures as your reports. Claude drafts tenant messages, work orders and bills, and nothing posts until your team approves it.</p></div>
   </div>
   <div class="pillar">
-    <span class="k">Business intelligence</span>
-    <div><h3>Custom BI, built for you.</h3><p>Bespoke dashboards and reports — occupancy, NOI, cash by building — delivered how you want them, down to the morning email.</p></div>
+    <span class="k">Automation</span>
+    <div><h3>The busywork runs itself.</h3><p>Invoices are read and posted to the ledger. Rent bills itself, late fees wait for your approval, and bank transactions reconcile themselves.</p></div>
   </div>
   <div class="pillar">
-    <span class="k">Tenant app</span>
-    <div><h3>Tenants pay from their phone.</h3><p>A mobile portal for rent payments, maintenance requests with photos, and lease signing — less chasing, faster rent.</p></div>
+    <span class="k">Built around you</span>
+    <div><h3>Custom work, not workarounds.</h3><p>We build reports, dashboards and integrations around how you already run your buildings — occupancy, NOI, cash by building, delivered your way, down to the morning email.</p></div>
+  </div>
+  <div class="pillar">
+    <span class="k">Portals</span>
+    <div><h3>Everyone has their own door.</h3><p>Tenants pay rent, send maintenance requests with photos and sign leases from their phone. Owners and investors see statements and distributions. Vendors get their work orders.</p></div>
   </div>
 </section>
 
 <div class="band">
   <div class="wrap band-in">
     <h2>Run like an institution. <em>Held like a family office.</em></h2>
-    <p class="roster"><b>Everything included:</b> automatic rent billing &amp; collections · online payments by card or bank · daily bank reconciliation · owner statements &amp; draws · work orders · e-signature leases · board-ready reporting.</p>
+    <p class="roster"><b>Everything included:</b> automatic rent billing &amp; collections · online payments by card or bank · daily bank reconciliation · owner statements &amp; draws · CAM reconciliation · leasing, applications &amp; renewals · e-signature leases · work orders &amp; vendor portal · rent roll, aging &amp; lease expirations · 1099s · full audit trail.</p>
     <p class="trust">Payments by Stripe. Bank data by Plaid. Encrypted in transit and at rest.</p>
   </div>
 </div>
 
 <section class="close">
   <h2>See it on <em>your</em> portfolio.</h2>
-  <p>A quiet conversation about your buildings and your books. We reply within one business day.</p>
+  <p>A quiet conversation about your buildings and your books with Jacob Tawil, founder. We reply within one business day.</p>
   <div class="cta-row">
     <button class="btn btn-outline" onclick="openAccess()">Request private access</button>
     <button class="btn" onclick="openContact()">Contact us</button>
