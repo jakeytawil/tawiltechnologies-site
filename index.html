@@ -324,7 +324,7 @@ html{scroll-behavior:smooth}
   <div class="dlg">
     <div id="accessFormWrap">
       <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span><h3>See the live demo</h3></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
-      <p class="dlg-sub">Tell us who you are and we'll email you a link to the live demo.</p>
+      <p class="dlg-sub">Try the staff web app yourself, loaded with a sample portfolio of buildings, tenants and books. It's built for a computer: on a phone, we'll email you the link to open later.</p>
       <form id="accessForm">
         <div class="field"><label for="a-name">Name</label><input id="a-name" name="name" required autocomplete="name" /></div>
         <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" required autocomplete="email" /></div>
@@ -336,11 +336,15 @@ html{scroll-behavior:smooth}
     </div>
     <div id="accessGranted" hidden>
       <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
-      <div class="granted">
+      <div class="granted" id="grantedDesktop">
         <h3>Your demo is ready.</h3>
-        <p>We've emailed you the link too. Best on a computer.</p>
-        <a class="btn" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Enter the platform →</a>
-        <p class="dlg-alt" style="margin-top:16px">Want it on your own buildings? <a href="#" onclick="adlg.close(); openContact(); return false;">Book a walkthrough</a></p>
+        <p>A sample portfolio in the staff web app. We've emailed you the link too.</p>
+        <a class="btn" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Open the demo →</a>
+      </div>
+      <div class="granted" id="grantedPhone" hidden>
+        <h3>Check your email.</h3>
+        <p>We've sent you the demo link. It's built for a computer, so open it there for the full experience.</p>
+        <a class="dlg-alt" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Open it on this phone anyway</a>
       </div>
     </div>
   </div>
@@ -365,7 +369,7 @@ async function sendAccessRequest(){
   body.append('_subject', 'Demo access requested — tawiltechnologies.com');
   body.append('_template', 'table');
   body.append('_captcha', 'false');
-  body.append('_autoresponse', 'Here is your link to the Tawil platform demo: https://tawiltech.netlify.app\n\nThe demo is best on a computer.\n\nWe would love to hear what you think. Reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies');
+  body.append('_autoresponse', 'Here is your link to the Tawil platform demo: https://tawiltech.netlify.app\n\nIt is the staff web app with a sample portfolio. Please open it on a computer.\n\nWe would love to hear what you think. Reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies');
   body.append('name', document.getElementById('a-name').value);
   body.append('email', document.getElementById('a-email').value);
   body.append('portfolio', document.getElementById('a-portfolio').value);
@@ -386,7 +390,12 @@ document.getElementById('accessForm').addEventListener('submit', async e => {
   const isBot = !!document.getElementById('a-company').value;
   const ok = isBot ? true : await sendAccessRequest();
   btn.disabled = false; btn.textContent = 'Send me the link';
-  if (ok) showAccessPane('accessGranted');
+  if (ok){
+    const phone = matchMedia('(max-width:820px), (pointer:coarse)').matches;
+    document.getElementById('grantedPhone').hidden = !phone;
+    document.getElementById('grantedDesktop').hidden = phone;
+    showAccessPane('accessGranted');
+  }
   else err.hidden = false;
 });
 const jumpLinks = [...document.querySelectorAll('.jump a')];
