@@ -41,11 +41,6 @@ a{color:inherit;text-decoration:none}
 .granted{text-align:center;padding:6px 0 2px}
 .granted h3{font-size:24px;font-weight:500;margin:8px 0 6px}
 .granted p{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px}
-.verify{text-align:center;padding:26px 6px 18px}
-.verify .vlabel{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.vbar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
-.vbar i{display:block;height:100%;width:0;background:var(--brass);transition:width .45s ease}
-.vmark{width:46px;height:46px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);font-size:22px;line-height:44px;margin:0 auto 12px}
 
 /* hero — one phone screen */
 .hero{text-align:center;padding:44px 22px 40px}
@@ -153,7 +148,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   <h1>Property management, <em>done right.</em></h1>
   <p>One platform for residential and commercial portfolios: real accounting, AI built in with Claude, and custom work built around the way you own.</p>
   <div class="cta-row">
-    <button class="btn btn-outline" onclick="openAccess()">Request private access</button>
+    <button class="btn btn-outline" onclick="openAccess()">See the live demo</button>
     <button class="btn" onclick="openContact()">Contact us</button>
   </div>
 </header>
@@ -245,7 +240,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   <h2>See it on <em>your</em> portfolio.</h2>
   <p>A quiet conversation about your buildings and your books with Jacob Tawil, founder. We reply within one business day.</p>
   <div class="cta-row">
-    <button class="btn btn-outline" onclick="openAccess()">Request private access</button>
+    <button class="btn btn-outline" onclick="openAccess()">See the live demo</button>
     <button class="btn" onclick="openContact()">Contact us</button>
   </div>
 </section>
@@ -275,38 +270,25 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
 </dialog>
 
-<dialog id="accessDlg" aria-label="Request private access">
+<dialog id="accessDlg" aria-label="See the live demo">
   <div class="dlg">
     <div id="accessFormWrap">
-      <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span><h3>Request a private viewing</h3></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
-      <p class="dlg-sub">Access is granted personally. Tell us who you are and your invitation will be on its way.</p>
+      <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span><h3>See the live demo</h3></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
+      <p class="dlg-sub">Tell us who you are and we'll email you a link to the live demo.</p>
       <form id="accessForm">
         <div class="field"><label for="a-name">Name</label><input id="a-name" name="name" required autocomplete="name" /></div>
         <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" required autocomplete="email" /></div>
         <div class="field"><label for="a-portfolio">Your portfolio</label><textarea id="a-portfolio" name="portfolio" placeholder="e.g. 120 units across four buildings"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="a-company">Company</label><input id="a-company" name="company" tabindex="-1" autocomplete="off" /></div>
         <p class="form-err" id="a-err" hidden>Something went wrong — please try again, or write us at jacob@tawiltechnologies.com.</p>
-        <button class="btn" type="submit" id="a-submit">Request access</button>
+        <button class="btn" type="submit" id="a-submit">Send me the link</button>
       </form>
-    </div>
-    <div id="accessVerify" hidden>
-      <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div></div>
-      <div class="verify">
-        <div id="v-checking">
-          <p class="vlabel">Reviewing your request</p>
-          <div class="vbar"><i id="v-fill"></i></div>
-        </div>
-        <div id="v-done" hidden>
-          <div class="vmark">✓</div>
-          <p class="vlabel">Verified</p>
-        </div>
-      </div>
     </div>
     <div id="accessGranted" hidden>
       <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
       <div class="granted">
-        <h3>Welcome — your access is ready.</h3>
-        <p>Best experienced on a computer. A copy has been sent to your email.</p>
+        <h3>Your demo is ready.</h3>
+        <p>We've emailed you the link too. Best on a computer.</p>
         <a class="btn" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Enter the platform →</a>
       </div>
     </div>
@@ -323,43 +305,21 @@ function openAccess(){ adlg.showModal(); document.getElementById('a-name').focus
 adlg.addEventListener('click', e => { if (e.target === adlg) adlg.close(); });
 
 function showAccessPane(id){
-  ['accessFormWrap','accessVerify','accessGranted'].forEach(x => document.getElementById(x).hidden = (x !== id));
-}
-const wait = ms => new Promise(r => setTimeout(r, ms));
-
-async function runVerifyBar(){
-  document.getElementById('v-checking').hidden = false;
-  document.getElementById('v-done').hidden = true;
-  const fill = document.getElementById('v-fill');
-  fill.style.width = '0';
-  showAccessPane('accessVerify');
-  for (const [ms, w] of [[150,'14%'],[550,'37%'],[600,'58%'],[750,'81%'],[650,'94%'],[400,'100%']]){
-    await wait(ms); fill.style.width = w;
-  }
-  await wait(450);
-}
-async function showVerified(){
-  document.getElementById('v-checking').hidden = true;
-  document.getElementById('v-done').hidden = false;
-  await wait(950);
+  ['accessFormWrap','accessGranted'].forEach(x => document.getElementById(x).hidden = (x !== id));
 }
 
 async function sendAccessRequest(){
+  const body = new FormData();
+  body.append('_subject', 'Demo access requested — tawiltechnologies.com');
+  body.append('_template', 'table');
+  body.append('_captcha', 'false');
+  body.append('_autoresponse', 'Here is your link to the Tawil platform demo: https://tawiltech.netlify.app\n\nThe demo is best on a computer.\n\nWe would love to hear what you think. Reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies');
+  body.append('name', document.getElementById('a-name').value);
+  body.append('email', document.getElementById('a-email').value);
+  body.append('portfolio', document.getElementById('a-portfolio').value);
   try {
-    const res = await fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'Demo access requested — tawiltechnologies.com',
-        _template: 'table',
-        _captcha: 'false',
-        _autoresponse: 'Welcome — here is your private access to the Tawil platform: https://tawiltech.netlify.app\n\nThe demo is best experienced on a computer.\n\nWe would love to hear what you think — reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies',
-        name: document.getElementById('a-name').value,
-        email: document.getElementById('a-email').value,
-        portfolio: document.getElementById('a-portfolio').value
-      })
-    });
-    return res.ok;
+    await fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', { method: 'POST', mode: 'no-cors', body });
+    return true;
   } catch {
     return false;
   }
@@ -368,16 +328,14 @@ async function sendAccessRequest(){
 document.getElementById('accessForm').addEventListener('submit', async e => {
   e.preventDefault();
   const err = document.getElementById('a-err');
+  const btn = document.getElementById('a-submit');
   err.hidden = true;
+  btn.disabled = true; btn.textContent = 'Sending…';
   const isBot = !!document.getElementById('a-company').value;
-  const [ok] = await Promise.all([isBot ? Promise.resolve(true) : sendAccessRequest(), runVerifyBar()]);
-  if (ok){
-    await showVerified();
-    showAccessPane('accessGranted');
-  } else {
-    showAccessPane('accessFormWrap');
-    err.hidden = false;
-  }
+  const ok = isBot ? true : await sendAccessRequest();
+  btn.disabled = false; btn.textContent = 'Send me the link';
+  if (ok) showAccessPane('accessGranted');
+  else err.hidden = false;
 });
 </script>
 
