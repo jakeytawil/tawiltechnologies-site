@@ -126,6 +126,11 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 .shots figcaption{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:9px}
 .swipe{font-size:12px;color:var(--muted);margin-top:4px}
 
+/* web app shots */
+.webshots{display:flex;flex-direction:column;gap:14px}
+.webshots figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(19,31,26,.10)}
+.webshots figcaption{font-size:12.5px;color:var(--muted);margin-top:7px}
+
 @media (max-width:680px){
   .hero{padding:34px 20px 32px}
   .hero p{font-size:14.5px}
@@ -225,6 +230,19 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
     <figure><img src="img/owner-overview.jpg" alt="Owner portal: investment overview" loading="lazy" width="560" height="995" /><figcaption>Owner portal</figcaption></figure>
   </div>
   <p class="swipe">Swipe to see more →</p>
+</section>
+
+<section class="wrap sec">
+  <div class="sec-head">
+    <span class="eyebrow">The web app</span>
+    <h2>Built for <em>commercial</em> too.</h2>
+  </div>
+  <div class="webshots">
+    <figure><img src="img/web-dashboard.jpg" alt="Dashboard: commercial leased by square feet, annual base rent per square foot, and WALT" loading="lazy" width="1200" height="159" /><figcaption>The dashboard: space leased by square feet, rent per square foot, and WALT.</figcaption></figure>
+    <figure><img src="img/web-commercial-lease.jpg" alt="A triple-net commercial lease with rent steps and required insurance" loading="lazy" /><figcaption>A triple-net lease with rent steps and required insurance.</figcaption></figure>
+    <figure><img src="img/web-critical-dates.jpg" alt="Critical dates report with expiring letters of credit" loading="lazy" /><figcaption>Critical dates: expirations, option notices, letters of credit and rent steps.</figcaption></figure>
+  </div>
+  <p class="note" style="margin-top:10px">From our demo portfolio.</p>
 </section>
 
 <div class="band">
