@@ -146,6 +146,16 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   .webshots figure:first-child{grid-column:1 / -1}
 }
 
+/* sticky header + jump links */
+html{scroll-behavior:smooth}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(248,246,240,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .nav-in{border-bottom:none;padding-top:12px;padding-bottom:8px}
+.jump{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.jump::-webkit-scrollbar{display:none}
+.jump a{color:var(--ink-soft);padding:4px 0;border-bottom:2px solid transparent}
+.jump a:hover,.jump a.on{color:var(--ink);border-bottom-color:var(--brass)}
+#features,#claude,#apps,#webapp,#contact{scroll-margin-top:110px}
+
 @media (max-width:680px){
   .hero{padding:34px 20px 32px}
   .hero p{font-size:14.5px}
@@ -153,6 +163,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   .band-in{padding-top:28px;padding-bottom:28px}
   .chats{grid-template-columns:1fr}
   .nav-demo{display:none}
+  .jump{gap:18px}
   .foot{gap:10px 18px}
   .foot .sp{flex-basis:100%;height:0}
   .foot > span:first-child{flex-basis:100%}
@@ -161,11 +172,17 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
 </head>
 <body>
 
+<div class="topbar">
 <div class="wrap nav-in">
   <a class="logo" href="#"><span class="word">Tawil Tech</span></a>
   <span class="sp"></span>
   <button class="btn btn-sm btn-outline nav-demo" onclick="openAccess()">See the live demo</button>
   <button class="btn btn-sm" onclick="openContact()">Contact us</button>
+</div>
+
+<nav class="wrap jump" aria-label="Sections">
+  <a href="#features">Features</a><a href="#claude">Claude</a><a href="#apps">Apps</a><a href="#webapp">Web app</a><a href="#contact">Contact</a>
+</nav>
 </div>
 
 <header class="hero">
@@ -178,7 +195,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
 </header>
 
-<section class="wrap pillars">
+<section class="wrap pillars" id="features">
   <div class="pillar">
     <span class="k">Residential &amp; commercial</span>
     <div><h3>Apartments and retail, one ledger.</h3><p>Residential leases, plus the commercial terms that matter: NNN and CAM recoveries, percentage rent, CPI escalations, holdover, insurance certificates and letters of credit. WALT and $/SF on the dashboard.</p></div>
@@ -197,7 +214,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
 </section>
 
-<section class="wrap sec">
+<section class="wrap sec" id="claude">
   <div class="sec-head">
     <span class="eyebrow">Claude, connected</span>
     <h2>Ask it. <em>Tell it.</em> You approve.</h2>
@@ -226,7 +243,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   <p class="note" style="margin-top:10px">Real figures and a real draft from our test portfolio.</p>
 </section>
 
-<section class="wrap sec">
+<section class="wrap sec" id="apps">
   <div class="sec-head">
     <span class="eyebrow">The apps</span>
     <h2>Your buildings, <em>in your pocket.</em></h2>
@@ -248,7 +265,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
 </section>
 
-<section class="wrap sec">
+<section class="wrap sec" id="webapp">
   <div class="sec-head">
     <span class="eyebrow">The web app</span>
     <h2>Built for <em>commercial</em> too.</h2>
@@ -269,7 +286,7 @@ dialog::backdrop{background:rgba(14,27,22,.55)}
   </div>
 </div>
 
-<section class="close">
+<section class="close" id="contact">
   <h2>See it on <em>your</em> portfolio.</h2>
   <p>A quiet conversation about your buildings and your books with Jacob Tawil, founder. We reply within one business day.</p>
   <div class="cta-row">
@@ -371,6 +388,11 @@ document.getElementById('accessForm').addEventListener('submit', async e => {
   if (ok) showAccessPane('accessGranted');
   else err.hidden = false;
 });
+const jumpLinks = [...document.querySelectorAll('.jump a')];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) jumpLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); });
+}, { rootMargin: '-40% 0px -55% 0px' });
+jumpLinks.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 </script>
 
 </body>
