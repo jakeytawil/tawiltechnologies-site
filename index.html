@@ -373,12 +373,10 @@ async function sendAccessRequest(){
   body.append('name', document.getElementById('a-name').value);
   body.append('email', document.getElementById('a-email').value);
   body.append('portfolio', document.getElementById('a-portfolio').value);
-  try {
-    await fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', { method: 'POST', mode: 'no-cors', body });
-    return true;
-  } catch {
-    return false;
-  }
+  const send = fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', { method: 'POST', mode: 'no-cors', body, keepalive: true })
+    .then(() => true, () => false);
+  const slow = new Promise(r => setTimeout(() => r(true), 2500));
+  return Promise.race([send, slow]);
 }
 
 document.getElementById('accessForm').addEventListener('submit', async e => {
