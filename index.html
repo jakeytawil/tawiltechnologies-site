@@ -338,17 +338,25 @@ html{scroll-behavior:smooth}
 
 <dialog id="contactDlg" aria-label="Contact form">
   <div class="dlg">
+   <div id="contactFormWrap">
     <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span><h3>Contact us</h3></div><button type="button" onclick="document.getElementById('contactDlg').close()" aria-label="Close">×</button></div>
     <p class="dlg-sub">Tell us a little about your portfolio. We reply within one business day.</p>
-    <form action="https://formsubmit.co/jacob@tawiltechnologies.com" method="POST">
-      <input type="hidden" name="_subject" value="Inquiry — tawiltechnologies.com" />
-      <input type="hidden" name="_captcha" value="true" />
+    <form id="contactForm">
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" required autocomplete="name" /></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" /></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="e.g. 120 units across four buildings"></textarea></div>
-      <button class="btn" type="submit">Send message</button>
+      <div class="hp" aria-hidden="true"><label for="f-company">Company</label><input id="f-company" name="company" tabindex="-1" autocomplete="off" /></div>
+      <button class="btn" type="submit" id="f-submit">Send message</button>
     </form>
     <p class="dlg-alt">Or write directly: <a href="mailto:jacob@tawiltechnologies.com">jacob@tawiltechnologies.com</a></p>
+   </div>
+   <div id="contactSent" hidden>
+      <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div><button type="button" onclick="document.getElementById('contactDlg').close()" aria-label="Close">×</button></div>
+      <div class="granted">
+        <h3>Thanks, we got it.</h3>
+        <p>We'll reply within one business day.</p>
+      </div>
+   </div>
   </div>
 </dialog>
 
@@ -396,7 +404,7 @@ addEventListener('resize', () => { syncGallery(); syncNav(shotsEl, shotsNav); })
 function slideGallery(dir){ const g = activeGallery(); g.scrollBy({ left: dir * g.clientWidth, behavior: 'smooth' }); }
 function slide(dir){ const el = document.getElementById('shots'); el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' }); }
 const dlg = document.getElementById('contactDlg');
-function openContact(){ dlg.showModal(); document.getElementById('f-name').focus(); }
+function openContact(){ document.getElementById('contactFormWrap').hidden = false; document.getElementById('contactSent').hidden = true; dlg.showModal(); document.getElementById('f-name').focus(); }
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 const adlg = document.getElementById('accessDlg');
@@ -407,20 +415,41 @@ function showAccessPane(id){
   ['accessFormWrap','accessGranted'].forEach(x => document.getElementById(x).hidden = (x !== id));
 }
 
-async function sendAccessRequest(){
+function sendLead(fields){
   const body = new FormData();
-  body.append('_subject', 'Demo access requested — tawiltechnologies.com');
   body.append('_template', 'table');
   body.append('_captcha', 'false');
-  body.append('_autoresponse', 'Here is your link to the Tawil platform demo: https://tawiltech.netlify.app\n\nIt is the staff web app with a sample portfolio. Please open it on a computer.\n\nWe would love to hear what you think. Reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies');
-  body.append('name', document.getElementById('a-name').value);
-  body.append('email', document.getElementById('a-email').value);
-  body.append('portfolio', document.getElementById('a-portfolio').value);
+  Object.entries(fields).forEach(([k, v]) => body.append(k, v));
   const send = fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', { method: 'POST', mode: 'no-cors', body, keepalive: true })
     .then(() => true, () => false);
   const slow = new Promise(r => setTimeout(() => r(true), 2500));
   return Promise.race([send, slow]);
 }
+
+function sendAccessRequest(){
+  return sendLead({
+    _subject: 'Demo access requested — tawiltechnologies.com',
+    _autoresponse: 'Here is your link to the Tawil platform demo: https://tawiltech.netlify.app\n\nIt is the staff web app with a sample portfolio. Please open it on a computer.\n\nWe would love to hear what you think. Reply to this email any time.\n\n— Jacob Tawil, Tawil Technologies',
+    name: document.getElementById('a-name').value,
+    email: document.getElementById('a-email').value,
+    portfolio: document.getElementById('a-portfolio').value,
+  });
+}
+
+document.getElementById('contactForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('f-submit');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  if (!document.getElementById('f-company').value) await sendLead({
+    _subject: 'Inquiry — tawiltechnologies.com',
+    name: document.getElementById('f-name').value,
+    email: document.getElementById('f-email').value,
+    message: document.getElementById('f-msg').value,
+  });
+  btn.disabled = false; btn.textContent = 'Send message';
+  document.getElementById('contactFormWrap').hidden = true;
+  document.getElementById('contactSent').hidden = false;
+});
 
 document.getElementById('accessForm').addEventListener('submit', async e => {
   e.preventDefault();
