@@ -346,7 +346,7 @@ html{scroll-behavior:smooth}
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email" /></div>
       <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="e.g. 120 units across four buildings"></textarea></div>
       <input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-      <p class="form-err" id="f-err" hidden>That didn't send. Please email us at <a href="mailto:jacob@tawiltechnologies.com">jacob@tawiltechnologies.com</a>.</p>
+      <p class="form-err" id="f-err" hidden>That didn't send. <a id="f-err-mail" href="mailto:jacob@tawiltechnologies.com">Email it to us instead</a>, or write to jacob@tawiltechnologies.com.</p>
       <button class="btn" type="submit" id="f-submit">Send message</button>
     </form>
     <p class="dlg-alt">Or write directly: <a href="mailto:jacob@tawiltechnologies.com">jacob@tawiltechnologies.com</a></p>
@@ -354,9 +354,8 @@ html{scroll-behavior:smooth}
    <div id="contactSent" hidden>
       <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div><button type="button" onclick="document.getElementById('contactDlg').close()" aria-label="Close">×</button></div>
       <div class="granted">
-        <h3>Almost there.</h3>
-        <p>Your email app is opening with your message ready. Press send there and it comes straight to Jacob.</p>
-        <p class="dlg-alt">Didn't open? <a id="f-mailto" href="mailto:jacob@tawiltechnologies.com">Tap here</a>, or write to jacob@tawiltechnologies.com.</p>
+        <h3>Thanks, we got it.</h3>
+        <p>We'll reply within one business day.</p>
       </div>
    </div>
   </div>
@@ -380,12 +379,12 @@ html{scroll-behavior:smooth}
       <div class="dlg-head"><div><span class="eyebrow">Tawil Technologies</span></div><button type="button" onclick="document.getElementById('accessDlg').close()" aria-label="Close">×</button></div>
       <div class="granted" id="grantedDesktop">
         <h3>Your demo is ready.</h3>
-        <p>A sample portfolio in the staff web app. Questions? Write to jacob@tawiltechnologies.com.</p>
+        <p>A sample portfolio in the staff web app.<span class="demo-emailed" hidden> We've emailed you the link too.</span></p>
         <a class="btn" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Open the demo →</a>
       </div>
       <div class="granted" id="grantedPhone" hidden>
         <h3>Here's your demo.</h3>
-        <p>It's built for a computer, so open tawiltech.netlify.app there for the full experience.</p>
+        <p>It's built for a computer, so open tawiltech.netlify.app there for the full experience.<span class="demo-emailed" hidden> We've emailed you the link.</span></p>
         <a class="btn" href="https://tawiltech.netlify.app" target="_blank" rel="noopener">Open it on this phone anyway</a>
       </div>
     </div>
@@ -421,23 +420,45 @@ function mailtoLead(subject, lines){
   return 'mailto:jacob@tawiltechnologies.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
 }
 
-document.getElementById('contactForm').addEventListener('submit', e => {
+async function sendLead(lead){
+  try {
+    const res = await fetch('https://app.tawiltechnologies.com/api/public/site-leads', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead)
+    });
+    const data = await res.json().catch(() => ({}));
+    return { ok: res.ok && data.ok === true, error: data.error };
+  } catch { return { ok: false }; }
+}
+
+document.getElementById('contactForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const btn = document.getElementById('f-submit'), err = document.getElementById('f-err');
   const name = document.getElementById('f-name').value.trim();
   const email = document.getElementById('f-email').value.trim();
-  const msg = document.getElementById('f-msg').value.trim();
-  const href = mailtoLead('Inquiry from ' + name, [msg, '', name, email]);
-  document.getElementById('f-mailto').href = href;
-  document.getElementById('contactFormWrap').hidden = true;
-  document.getElementById('contactSent').hidden = false;
-  location.href = href;
+  const message = document.getElementById('f-msg').value.trim();
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Sending…';
+  const r = await sendLead({ kind: 'contact', name, email, message, website: document.getElementById('f-honey').value });
+  btn.disabled = false; btn.textContent = 'Send message';
+  if (r.ok) {
+    document.getElementById('contactFormWrap').hidden = true;
+    document.getElementById('contactSent').hidden = false;
+    return;
+  }
+  document.getElementById('f-err-mail').href = mailtoLead('Inquiry from ' + name, [message, '', name, email]);
+  err.hidden = false;
 });
 
-document.getElementById('accessForm').addEventListener('submit', e => {
+document.getElementById('accessForm').addEventListener('submit', async e => {
   e.preventDefault();
+  const btn = document.getElementById('a-submit');
+  btn.disabled = true; btn.textContent = 'One moment…';
+  const r = await sendLead({ kind: 'demo', name: document.getElementById('a-name').value.trim(), email: document.getElementById('a-email').value.trim(),
+    message: document.getElementById('a-portfolio').value.trim(), website: document.getElementById('a-honey').value });
+  btn.disabled = false; btn.textContent = 'Show me the demo';
   const phone = matchMedia('(max-width:820px), (pointer:coarse)').matches;
   document.getElementById('grantedPhone').hidden = !phone;
   document.getElementById('grantedDesktop').hidden = phone;
+  document.querySelectorAll('.demo-emailed').forEach(el => el.hidden = !r.ok);
   showAccessPane('accessGranted');
 });
 const jumpLinks = [...document.querySelectorAll('.jump a')];
