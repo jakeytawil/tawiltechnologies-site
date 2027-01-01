@@ -417,15 +417,21 @@ function showAccessPane(id){
 }
 
 function sendLead(fields){
-  const body = new FormData();
-  body.append('_template', 'table');
-  body.append('_captcha', 'false');
-  body.append('_honey', fields._honey || '');
-  Object.entries(fields).forEach(([k, v]) => { if (k !== '_honey') body.append(k, v); });
-  const send = fetch('https://formsubmit.co/ajax/jacob@tawiltechnologies.com', { method: 'POST', mode: 'no-cors', body, keepalive: true })
-    .then(() => true, () => false);
-  const slow = new Promise(r => setTimeout(() => r(true), 2500));
-  return Promise.race([send, slow]);
+  return new Promise(resolve => {
+    const target = 'lead' + Date.now();
+    const frame = document.createElement('iframe');
+    frame.name = target; frame.hidden = true;
+    const form = document.createElement('form');
+    form.method = 'POST'; form.action = 'https://formsubmit.co/jacob@tawiltechnologies.com'; form.target = target; form.hidden = true;
+    const all = { _template: 'table', _captcha: 'false', ...fields };
+    Object.entries(all).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); });
+    document.body.append(frame, form);
+    let done = false;
+    const finish = () => { if (done) return; done = true; form.remove(); setTimeout(() => frame.remove(), 30000); resolve(true); };
+    frame.addEventListener('load', finish);
+    setTimeout(finish, 2500);
+    form.submit();
+  });
 }
 
 function sendAccessRequest(){
