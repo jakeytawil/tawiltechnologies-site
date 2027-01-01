@@ -422,10 +422,12 @@ function sendLead(fields){
     const frame = document.createElement('iframe');
     frame.name = target; frame.hidden = true;
     const form = document.createElement('form');
-    form.method = 'POST'; form.action = 'https://formsubmit.co/jacob@tawiltechnologies.com'; form.target = target; form.hidden = true;
+    const check = location.search.includes('formcheck');
+    form.method = 'POST'; form.action = 'https://formsubmit.co/jacob@tawiltechnologies.com'; form.target = check ? '_blank' : target; form.hidden = true;
     const all = { _template: 'table', _captcha: 'false', ...fields };
     Object.entries(all).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); });
     document.body.append(frame, form);
+    if (check) { form.submit(); form.remove(); frame.remove(); resolve(true); return; }
     let done = false;
     const finish = () => { if (done) return; done = true; form.remove(); setTimeout(() => frame.remove(), 30000); resolve(true); };
     frame.addEventListener('load', finish);
